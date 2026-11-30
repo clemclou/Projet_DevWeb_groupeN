@@ -1,0 +1,14 @@
+{
+  "name": "database",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "migrate": "node --env-file=.env migrations/migration.js",
+    "seed": "node --env-file=.env seeders/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "pg": "^8.23.0",
+    "sequelize": "^6.37.8"
+  }
+}

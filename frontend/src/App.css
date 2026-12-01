@@ -1,3 +1,4 @@
+
 /* =========================
    Structure générale
    ========================= */
@@ -164,6 +165,281 @@
 
 
 /* =========================
+   Gestion des recettes
+   ========================= */
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 9px;
+    padding: 14px;
+    color: #7a8980;
+}
+
+.search-bar input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.results-count {
+    color: #7a8980;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.recipe-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #26845a;
+}
+
+.recipe-visibility {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #7a8980;
+    font-size: 13px;
+}
+
+.recipe-card h2 {
+    margin: 20px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.recipe-description {
+    color: #7a8980;
+    line-height: 1.5;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.recipe-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #52635a;
+    margin: 20px 0;
+}
+
+.recipe-info span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+}
+
+.recipe-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e3e8e4;
+    padding-top: 16px;
+}
+
+.recipe-edit-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background-color: #f0f5f1;
+    color: #52635a;
+    padding: 10px;
+}
+
+.icon-button:hover {
+    background-color: #e0f1e6;
+}
+
+.delete-button {
+    color: #c44b4b;
+    background-color: #fceeee;
+}
+
+.delete-button:hover {
+    background-color: #f8dada;
+}
+
+.empty-state {
+    padding: 40px;
+    margin-top: 20px;
+    text-align: center;
+    background-color: white;
+    border: 1px dashed #cbd8cf;
+    border-radius: 14px;
+    color: #7a8980;
+}
+
+
+/* =========================
+   Formulaires
+   ========================= */
+
+.recipe-form {
+    max-width: 750px;
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #cbd8cf;
+    border-radius: 8px;
+    padding: 12px;
+    color: #20332b;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid #26845a;
+    border-color: #26845a;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 25px;
+}
+
+.checkbox-group input {
+    accent-color: #26845a;
+    width: 18px;
+    height: 18px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e3e8e4;
+}
+
+.submit-button {
+    background-color: #26845a;
+}
+
+
+/* =========================
+   Détails d'une recette
+   ========================= */
+
+.recipe-details {
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.recipe-details p {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   Modale générique
+   ========================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal {
+    width: 100%;
+    max-width: 450px;
+    background-color: white;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.modal h2 {
+    margin-top: 0;
+}
+
+.modal p {
+    color: #52635a;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* =========================
    Adaptation petits écrans
    ========================= */
 
@@ -189,6 +465,24 @@
 
     .stats-grid {
         grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .recipes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-form {
+        padding: 20px;
     }
 
 }

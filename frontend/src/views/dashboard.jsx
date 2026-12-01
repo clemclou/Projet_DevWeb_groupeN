@@ -8,14 +8,13 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import {
-    recipes,
     ingredients,
     shoppingLists
 } from "../data/mockData";
 
 import Button from "../components/button";
 
-function Dashboard() {
+function Dashboard({recipes}) {
 
     const navigate = useNavigate();
 

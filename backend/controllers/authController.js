@@ -51,7 +51,6 @@ exports.register = asyncHandler(async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 12);
 
-  // Le rôle est toujours USER à l'inscription, quoi que contienne la requête
   const user = await db.users.create({
     name: name.trim(),
     email: normalizedEmail,

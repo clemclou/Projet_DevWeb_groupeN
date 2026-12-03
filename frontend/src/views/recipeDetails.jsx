@@ -1,20 +1,35 @@
 
 import { useParams, useNavigate } from "react-router-dom";
-import { Clock, Users, Globe, Lock } from "lucide-react";
+import {
+    Clock,
+    Users,
+    Globe,
+    Lock,
+    ShoppingCart
+} from "lucide-react";
 
 import Button from "../components/button";
 
-function RecipeDetails({ recipes }) {
+function RecipeDetails({
+    recipes,
+    ingredients,
+    createListFromRecipe
+}) {
 
     const { id } = useParams();
     const navigate = useNavigate();
 
     const recipe = recipes.find(recipe =>
-        recipe.id === Number(id)
+        recipe.id === id
     );
 
     if (!recipe) {
         return <h1>Recette introuvable</h1>;
+    }
+
+    function handleCreateList() {
+        createListFromRecipe(recipe);
+        navigate("/shopping-lists");
     }
 
     return (
@@ -55,6 +70,61 @@ function RecipeDetails({ recipes }) {
                 <h2>Description</h2>
 
                 <p>{recipe.description}</p>
+
+                <h2>Ingrédients</h2>
+
+                <div className="recipe-ingredient-list">
+
+                    {recipe.ingredients.map(item => {
+
+                        const ingredient = ingredients.find(element =>
+                            element.id === item.ingredientId
+                        );
+
+                        return (
+                            <div
+                                className="recipe-ingredient"
+                                key={item.ingredientId}
+                            >
+
+                                <span>
+                                    {ingredient
+                                        ? ingredient.name
+                                        : "Ingrédient supprimé"
+                                    }
+                                </span>
+
+                                <strong>
+                                    {item.quantity} {ingredient?.unit}
+                                </strong>
+
+                            </div>
+                        );
+                    })}
+
+                    {recipe.ingredients.length === 0 && (
+                        <p>Aucun ingrédient renseigné.</p>
+                    )}
+
+                </div>
+
+                {recipe.ingredients.some(line =>
+                    ingredients.some(ingredient =>
+                        ingredient.id === line.ingredientId
+                    )
+                ) && (
+                    <button
+                        className="custom-button submit-button button-with-icon"
+                        onClick={handleCreateList}
+                    >
+                        <ShoppingCart size={18} />
+                        Générer une liste de courses
+                    </button>
+                )}
+
+                <h2>Instructions de préparation</h2>
+
+                <p>{recipe.instructions}</p>
 
             </div>
 

@@ -486,3 +486,298 @@
     }
 
 }
+
+
+/* =========================
+   Tableau des ingrédients
+   ========================= */
+
+.table-container {
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    padding: 18px 20px;
+    background-color: #f0f5f1;
+    color: #52635a;
+    font-size: 14px;
+}
+
+.data-table td {
+    padding: 16px 20px;
+    border-top: 1px solid #e3e8e4;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8faf8;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.empty-table {
+    padding: 25px;
+    text-align: center;
+    color: #7a8980;
+}
+
+
+/* =========================
+   Sélecteur d'ingrédients
+   ========================= */
+
+.ingredient-selector {
+    margin-bottom: 25px;
+    padding: 18px;
+    background-color: #f5f7f5;
+    border: 1px solid #e3e8e4;
+    border-radius: 10px;
+}
+
+.ingredient-add-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.ingredient-add-row .form-group {
+    margin-bottom: 0;
+}
+
+.form-group select {
+    width: 100%;
+    border: 1px solid #cbd8cf;
+    border-radius: 8px;
+    padding: 12px;
+    color: #20332b;
+    background-color: white;
+}
+
+.form-group select:focus {
+    outline: 2px solid #26845a;
+}
+
+.quantity-field {
+    flex: 0 0 120px;
+}
+
+.selected-ingredients {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selected-ingredient {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.selected-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.selected-quantity input {
+    width: 80px;
+    border: 1px solid #cbd8cf;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.muted-text {
+    color: #7a8980;
+    font-size: 14px;
+}
+
+.form-error {
+    color: #c44b4b;
+    background-color: #fceeee;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+
+/* =========================
+   Ingrédients d'une recette
+   ========================= */
+
+.recipe-ingredient-list {
+    border: 1px solid #e3e8e4;
+    border-radius: 10px;
+    padding: 0 16px;
+    margin-bottom: 20px;
+}
+
+.recipe-ingredient {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e3e8e4;
+}
+
+.recipe-ingredient:last-child {
+    border-bottom: none;
+}
+
+.recipe-ingredient strong {
+    color: #26845a;
+}
+
+.button-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   Listes de courses
+   ========================= */
+
+.shopping-lists-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(320px, 1fr)
+    );
+    gap: 20px;
+    align-items: start;
+}
+
+.shopping-list-card {
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.shopping-list-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.shopping-list-header > svg {
+    color: #26845a;
+    flex-shrink: 0;
+}
+
+.shopping-list-header h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e3e8e4;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #26845a;
+    border-radius: 10px;
+    transition: width 0.2s;
+}
+
+.shopping-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e3e8e4;
+    cursor: pointer;
+}
+
+.shopping-item:last-child {
+    border-bottom: none;
+}
+
+.shopping-item input {
+    width: 18px;
+    height: 18px;
+    accent-color: #26845a;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.shopping-item-name {
+    flex: 1;
+}
+
+.shopping-item-quantity {
+    color: #52635a;
+    font-size: 14px;
+}
+
+.checked-item .shopping-item-name {
+    text-decoration: line-through;
+    color: #89958e;
+}
+
+.checked-item .shopping-item-quantity {
+    color: #89958e;
+}
+
+
+/* =========================
+   Responsive - étape 3
+   ========================= */
+
+@media (max-width: 800px) {
+
+    .shopping-lists-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ingredient-add-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .quantity-field {
+        flex: auto;
+    }
+
+    .selected-ingredient {
+        flex-wrap: wrap;
+    }
+
+    .shopping-list-card {
+        padding: 18px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px;
+    }
+
+}

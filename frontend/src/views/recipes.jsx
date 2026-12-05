@@ -18,9 +18,13 @@ function Recipes({ recipes, deleteRecipe }) {
         recipe.title.toLowerCase().includes(search.toLowerCase())
     );
 
-    function confirmDelete() {
-        deleteRecipe(selectedRecipe.id);
-        setSelectedRecipe(null);
+    async function confirmDelete() {
+
+        const success = await deleteRecipe(selectedRecipe.id);
+
+        if (success) {
+            setSelectedRecipe(null);
+        }
     }
 
     return (

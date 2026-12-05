@@ -27,9 +27,13 @@ function RecipeDetails({
         return <h1>Recette introuvable</h1>;
     }
 
-    function handleCreateList() {
-        createListFromRecipe(recipe);
-        navigate("/shopping-lists");
+    async function handleCreateList() {
+
+        const success = await createListFromRecipe(recipe);
+
+        if (success) {
+            navigate("/shopping-lists");
+        }
     }
 
     return (
@@ -43,6 +47,12 @@ function RecipeDetails({
             <div className="recipe-details">
 
                 <h1>{recipe.title}</h1>
+
+                {recipe.author && (
+                    <p className="muted-text">
+                        Recette proposée par {recipe.author.name}
+                    </p>
+                )}
 
                 <div className="recipe-info">
 
@@ -88,14 +98,14 @@ function RecipeDetails({
                             >
 
                                 <span>
-                                    {ingredient
-                                        ? ingredient.name
-                                        : "Ingrédient supprimé"
-                                    }
+                                    {ingredient?.name ||
+                                        item.name ||
+                                        "Ingrédient supprimé"}
                                 </span>
 
                                 <strong>
-                                    {item.quantity} {ingredient?.unit}
+                                    {item.quantity}{" "}
+                                    {ingredient?.unit || item.unit}
                                 </strong>
 
                             </div>
@@ -108,19 +118,22 @@ function RecipeDetails({
 
                 </div>
 
-                {recipe.ingredients.some(line =>
-                    ingredients.some(ingredient =>
-                        ingredient.id === line.ingredientId
-                    )
-                ) && (
-                    <button
-                        className="custom-button submit-button button-with-icon"
-                        onClick={handleCreateList}
-                    >
-                        <ShoppingCart size={18} />
-                        Générer une liste de courses
-                    </button>
-                )}
+                {recipe.ingredients.length > 0 &&
+                    recipe.ingredients.every(line =>
+                        ingredients.some(ingredient =>
+                            ingredient.id === line.ingredientId
+                        )
+                    ) && (
+
+                        <button
+                            className="custom-button submit-button button-with-icon"
+                            onClick={handleCreateList}
+                        >
+                            <ShoppingCart size={18} />
+                            Générer une liste de courses
+                        </button>
+
+                    )}
 
                 <h2>Instructions de préparation</h2>
 

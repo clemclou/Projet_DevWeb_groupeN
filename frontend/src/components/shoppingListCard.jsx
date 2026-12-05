@@ -96,14 +96,14 @@ function ShoppingListCard({
                             />
 
                             <span className="shopping-item-name">
-                                {ingredient
-                                    ? ingredient.name
-                                    : "Ingrédient supprimé"
-                                }
+                                {ingredient?.name ||
+                                    item.name ||
+                                    "Ingrédient supprimé"}
                             </span>
 
                             <span className="shopping-item-quantity">
-                                {item.quantity} {ingredient?.unit}
+                                {item.quantity}{" "}
+                                {ingredient?.unit || item.unit}
                             </span>
 
                         </label>

@@ -11,6 +11,8 @@ import {
 import Button from "../components/button";
 import ConfirmModal from "../components/confirmModal";
 import IngredientForm from "../components/ingredientForm";
+import { useAuth } from "../context/authContext";
+const { user } = useAuth();
 
 function Ingredients({
     ingredients,
@@ -38,20 +40,29 @@ function Ingredients({
         setShowForm(true);
     }
 
-    function saveIngredient(ingredient) {
+    async function saveIngredient(ingredient) {
 
-        if (editingIngredient) {
-            updateIngredient(editingIngredient.id, ingredient);
-        } else {
-            addIngredient(ingredient);
+        const success = editingIngredient
+            ? await updateIngredient(
+                editingIngredient.id,
+                ingredient
+            )
+            : await addIngredient(ingredient);
+
+        if (success) {
+            setShowForm(false);
         }
-
-        setShowForm(false);
     }
 
-    function confirmDelete() {
-        deleteIngredient(selectedIngredient.id);
-        setSelectedIngredient(null);
+    async function confirmDelete() {
+
+        const success = await deleteIngredient(
+            selectedIngredient.id
+        );
+
+        if (success) {
+            setSelectedIngredient(null);
+        }
     }
 
     return (
@@ -125,7 +136,7 @@ function Ingredients({
                                 </td>
 
                                 <td>
-                                    {ingredient.userId === "1" && (
+                                    {(ingredient.userId === user.id || user.role === "ADMIN") && (
                                         <div className="table-actions">
 
                                             <button

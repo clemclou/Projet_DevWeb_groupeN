@@ -17,9 +17,15 @@ function ShoppingLists({
 
     const [selectedList, setSelectedList] = useState(null);
 
-    function confirmDelete() {
-        deleteShoppingList(selectedList.id);
-        setSelectedList(null);
+    async function confirmDelete() {
+
+        const success = await deleteShoppingList(
+            selectedList.id
+        );
+
+        if (success) {
+            setSelectedList(null);
+        }
     }
 
     return (

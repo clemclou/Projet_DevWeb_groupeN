@@ -1,8 +1,15 @@
 
-import { useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
+
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from "react-router-dom";
 
 import Sidebar from "./components/sidebar";
+import ProtectedRoute from "./components/protectedRoute";
 
 import Dashboard from "./views/dashboard";
 import Recipes from "./views/recipes";
@@ -12,155 +19,254 @@ import ShoppingListForm from "./views/shoppingListForm";
 import Explore from "./views/explore";
 import RecipeForm from "./views/recipeForm";
 import RecipeDetails from "./views/recipeDetails";
+import Login from "./views/login";
+import Register from "./views/register";
+import Admin from "./views/admin";
 
-import {
-    recipes as initialRecipes,
-    ingredients as initialIngredients,
-    shoppingLists as initialShoppingLists
-} from "./data/mockData";
+import { useAuth } from "./context/authContext";
+import { apiRequest } from "./services/api";
 
 import "./App.css";
 
-function App() {
+function Workspace() {
 
-    const [recipes, setRecipes] = useState(initialRecipes);
-    const [ingredients, setIngredients] = useState(initialIngredients);
-    const [shoppingLists, setShoppingLists] = useState(initialShoppingLists);
+    const { user } = useAuth();
 
-    // Gestion des recettes
+    const [recipes, setRecipes] = useState([]);
+    const [ingredients, setIngredients] = useState([]);
+    const [shoppingLists, setShoppingLists] = useState([]);
 
-    function addRecipe(recipe) {
-        setRecipes(previous => [
-            ...previous,
-            {
-                ...recipe,
-                id: crypto.randomUUID(),
-                userId: "1"
-            }
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    async function loadData() {
+
+        const [
+            recipeData,
+            ingredientData,
+            shoppingListData
+        ] = await Promise.all([
+            apiRequest("/recipes"),
+            apiRequest("/ingredients"),
+            apiRequest("/shopping-lists")
         ]);
+
+        setRecipes(recipeData);
+        setIngredients(ingredientData);
+        setShoppingLists(shoppingListData);
     }
 
-    function updateRecipe(id, updatedRecipe) {
-        setRecipes(previous => previous.map(recipe =>
-            recipe.id === id
-                ? { ...recipe, ...updatedRecipe }
-                : recipe
-        ));
-    }
+    useEffect(() => {
 
-    function deleteRecipe(id) {
-        setRecipes(previous => previous.filter(recipe =>
-            recipe.id !== id
-        ));
-    }
+        async function initialize() {
 
-    // Gestion des ingrédients
+            try {
 
-    function addIngredient(ingredient) {
-        setIngredients(previous => [
-            ...previous,
-            {
-                ...ingredient,
-                id: crypto.randomUUID(),
-                userId: "1"
+                await loadData();
+
+            } catch (error) {
+
+                setError(error.message);
+
+            } finally {
+
+                setLoading(false);
             }
-        ]);
+        }
+
+        initialize();
+
+    }, []);
+
+    async function performRequest(endpoint, method, body = null) {
+
+        setError("");
+
+        try {
+
+            await apiRequest(endpoint, method, body);
+
+        } catch (error) {
+
+            setError(error.message);
+            return false;
+        }
+
+        try {
+
+            await loadData();
+
+        } catch (error) {
+
+            setError(
+                "Modification enregistrée, mais actualisation impossible : "
+                + error.message
+            );
+        }
+
+        return true;
     }
 
-    function updateIngredient(id, updatedIngredient) {
-        setIngredients(previous => previous.map(ingredient =>
-            ingredient.id === id
-                ? { ...ingredient, ...updatedIngredient }
-                : ingredient
-        ));
+    // Recettes
+
+    async function addRecipe(recipe) {
+        return performRequest("/recipes", "POST", recipe);
     }
 
-    function deleteIngredient(id) {
-        setIngredients(previous => previous.filter(ingredient =>
-            ingredient.id !== id
-        ));
+    async function updateRecipe(id, recipe) {
+        return performRequest(`/recipes/${id}`, "PUT", recipe);
     }
 
-    // Gestion des listes de courses
-
-    function addShoppingList(list) {
-        setShoppingLists(previous => [
-            ...previous,
-            {
-                ...list,
-                id: crypto.randomUUID(),
-                userId: "1"
-            }
-        ]);
+    async function deleteRecipe(id) {
+        return performRequest(`/recipes/${id}`, "DELETE");
     }
 
-    function updateShoppingList(id, updatedList) {
-        setShoppingLists(previous => previous.map(list =>
-            list.id === id
-                ? { ...list, ...updatedList }
-                : list
-        ));
+    // Ingrédients
+
+    async function addIngredient(ingredient) {
+        return performRequest(
+            "/ingredients",
+            "POST",
+            ingredient
+        );
     }
 
-    function deleteShoppingList(id) {
-        setShoppingLists(previous => previous.filter(list =>
-            list.id !== id
-        ));
+    async function updateIngredient(id, ingredient) {
+        return performRequest(
+            `/ingredients/${id}`,
+            "PUT",
+            ingredient
+        );
     }
 
-    function toggleShoppingItem(listId, ingredientId) {
-        setShoppingLists(previous => previous.map(list =>
-            list.id === listId
-                ? {
-                    ...list,
-                    items: list.items.map(item =>
-                        item.ingredientId === ingredientId
-                            ? { ...item, checked: !item.checked }
-                            : item
-                    )
-                }
-                : list
-        ));
+    async function deleteIngredient(id) {
+        return performRequest(
+            `/ingredients/${id}`,
+            "DELETE"
+        );
     }
 
-    function createListFromRecipe(recipe) {
+    // Listes de courses
 
-        const items = recipe.ingredients
-            .filter(line => ingredients.some(ingredient =>
+    async function addShoppingList(list) {
+        return performRequest(
+            "/shopping-lists",
+            "POST",
+            list
+        );
+    }
+
+    async function updateShoppingList(id, list) {
+        return performRequest(
+            `/shopping-lists/${id}`,
+            "PUT",
+            list
+        );
+    }
+
+    async function deleteShoppingList(id) {
+        return performRequest(
+            `/shopping-lists/${id}`,
+            "DELETE"
+        );
+    }
+
+    async function toggleShoppingItem(listId, ingredientId) {
+
+        const list = shoppingLists.find(element =>
+            element.id === listId
+        );
+
+        if (!list) return false;
+
+        const items = list.items.map(item => ({
+            ingredientId: item.ingredientId,
+            quantity: item.quantity,
+            checked: item.ingredientId === ingredientId
+                ? !item.checked
+                : item.checked
+        }));
+
+        return updateShoppingList(listId, { items });
+    }
+
+    async function createListFromRecipe(recipe) {
+
+        const inaccessible = recipe.ingredients.some(line =>
+            !ingredients.some(ingredient =>
                 ingredient.id === line.ingredientId
-            ))
-            .map(line => ({
-                ingredientId: line.ingredientId,
-                quantity: line.quantity,
-                checked: false
-            }));
+            )
+        );
 
-        addShoppingList({
+        if (inaccessible) {
+
+            setError(
+                "Certains ingrédients de cette recette ne sont pas accessibles."
+            );
+
+            return false;
+        }
+
+        const items = recipe.ingredients.map(line => ({
+            ingredientId: line.ingredientId,
+            quantity: line.quantity,
+            checked: false
+        }));
+
+        return addShoppingList({
             name: `Courses : ${recipe.title}`,
             items: items
         });
     }
 
+    // Recettes appartenant à l'utilisateur connecté
+
+    const myRecipes = recipes.filter(recipe =>
+        recipe.userId === user.id
+    );
+
+    const myIngredients = ingredients.filter(ingredient =>
+        ingredient.userId === user.id
+    );
+
     return (
-        <BrowserRouter>
-            <div className="app">
+        <div className="app">
 
-                <Sidebar />
+            <Sidebar />
 
-                <main className="main-content">
+            <main className="main-content">
+
+                {error && (
+                    <div className="global-error">
+
+                        <span>{error}</span>
+
+                        <button onClick={() => setError("")}>
+                            Fermer
+                        </button>
+
+                    </div>
+                )}
+
+                {loading ? (
+
+                    <p>Chargement des données...</p>
+
+                ) : (
+
                     <Routes>
 
                         <Route path="/" element={
                             <Dashboard
-                                recipes={recipes}
-                                ingredients={ingredients}
+                                recipes={myRecipes}
+                                ingredients={myIngredients}
                                 shoppingLists={shoppingLists}
                             />
                         } />
 
                         <Route path="/recipes" element={
                             <Recipes
-                                recipes={recipes}
+                                recipes={myRecipes}
                                 deleteRecipe={deleteRecipe}
                             />
                         } />
@@ -168,7 +274,7 @@ function App() {
                         <Route path="/recipes/new" element={
                             <RecipeForm
                                 key="new"
-                                recipes={recipes}
+                                recipes={myRecipes}
                                 ingredients={ingredients}
                                 addRecipe={addRecipe}
                                 updateRecipe={updateRecipe}
@@ -178,7 +284,7 @@ function App() {
                         <Route path="/recipes/:id/edit" element={
                             <RecipeForm
                                 key="edit"
-                                recipes={recipes}
+                                recipes={myRecipes}
                                 ingredients={ingredients}
                                 addRecipe={addRecipe}
                                 updateRecipe={updateRecipe}
@@ -235,14 +341,55 @@ function App() {
                             <Explore recipes={recipes} />
                         } />
 
+                        <Route path="/admin" element={
+                            <ProtectedRoute adminOnly={true}>
+                                <Admin />
+                            </ProtectedRoute>
+                        } />
+
                         <Route path="*" element={
                             <h1>Page introuvable</h1>
                         } />
 
                     </Routes>
-                </main>
 
-            </div>
+                )}
+
+            </main>
+
+        </div>
+    );
+}
+
+function App() {
+
+    const { user, loading } = useAuth();
+
+    if (loading) {
+        return <p>Chargement...</p>;
+    }
+
+    return (
+        <BrowserRouter>
+
+            <Routes>
+
+                <Route path="/login" element={<Login />} />
+
+                <Route path="/register" element={<Register />} />
+
+                <Route path="/*" element={
+                    user ? (
+                        <ProtectedRoute>
+                            <Workspace key={user.id} />
+                        </ProtectedRoute>
+                    ) : (
+                        <Navigate to="/login" replace />
+                    )
+                } />
+
+            </Routes>
+
         </BrowserRouter>
     );
 }

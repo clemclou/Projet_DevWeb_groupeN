@@ -80,9 +80,7 @@
 }
 
 
-/* =========================
-   Statistiques du dashboard
-   ========================= */
+/*Statistiques du dashboard*/
 
 .stats-grid {
     display: grid;
@@ -113,9 +111,7 @@
 }
 
 
-/* =========================
-   Dernières recettes
-   ========================= */
+/*Dernières recettes*/
 
 .recent-recipes {
     background-color: white;
@@ -147,9 +143,7 @@
 }
 
 
-/* =========================
-   Bouton générique
-   ========================= */
+/*Bouton générique*/
 
 .custom-button {
     color: white;
@@ -164,9 +158,7 @@
 }
 
 
-/* =========================
-   Gestion des recettes
-   ========================= */
+/*Gestion des recettes*/
 
 .page-header {
     display: flex;
@@ -304,9 +296,7 @@
 }
 
 
-/* =========================
-   Formulaires
-   ========================= */
+/*Formulaires*/
 
 .recipe-form {
     max-width: 750px;
@@ -380,9 +370,7 @@
 }
 
 
-/* =========================
-   Détails d'une recette
-   ========================= */
+/*Détails d'une recette*/
 
 .recipe-details {
     background-color: white;
@@ -399,9 +387,7 @@
 }
 
 
-/* =========================
-   Modale générique
-   ========================= */
+/*Modale générique*/
 
 .modal-overlay {
     position: fixed;
@@ -439,9 +425,7 @@
 }
 
 
-/* =========================
-   Adaptation petits écrans
-   ========================= */
+/*Adaptation petits écrans*/
 
 @media (max-width: 800px) {
 
@@ -488,9 +472,7 @@
 }
 
 
-/* =========================
-   Tableau des ingrédients
-   ========================= */
+/*Tableau des ingrédients*/
 
 .table-container {
     background-color: white;
@@ -534,9 +516,7 @@
 }
 
 
-/* =========================
-   Sélecteur d'ingrédients
-   ========================= */
+/*Sélecteur d'ingrédients*/
 
 .ingredient-selector {
     margin-bottom: 25px;
@@ -617,9 +597,7 @@
 }
 
 
-/* =========================
-   Ingrédients d'une recette
-   ========================= */
+/*Ingrédients d'une recette*/
 
 .recipe-ingredient-list {
     border: 1px solid #e3e8e4;
@@ -653,9 +631,7 @@
 }
 
 
-/* =========================
-   Listes de courses
-   ========================= */
+/*Listes de courses*/
 
 .shopping-lists-grid {
     display: grid;
@@ -747,11 +723,6 @@
     color: #89958e;
 }
 
-
-/* =========================
-   Responsive - étape 3
-   ========================= */
-
 @media (max-width: 800px) {
 
     .shopping-lists-grid {
@@ -778,6 +749,186 @@
     .data-table th,
     .data-table td {
         padding: 12px;
+    }
+
+}
+
+
+/*Authentification*/
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background-color: white;
+    border: 1px solid #e3e8e4;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #26845a;
+    margin-bottom: 30px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 26px;
+}
+
+.auth-card .subtitle {
+    text-align: center;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    text-align: center;
+    font-size: 14px;
+    color: #7a8980;
+    margin-top: 25px;
+}
+
+.auth-footer a {
+    color: #26845a;
+    font-weight: bold;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/*Profil utilisateur*/
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #e3e8e4;
+    padding: 20px 0;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #e0f1e6;
+    color: #26845a;
+}
+
+.user-information {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.user-information strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.user-information span {
+    font-size: 12px;
+    color: #7a8980;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    background-color: transparent;
+    color: #c44b4b;
+    text-align: left;
+}
+
+.logout-button:hover {
+    background-color: #fceeee;
+}
+
+
+/*Erreurs de l'API */
+
+.global-error {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #f8dada;
+    border-radius: 8px;
+    background-color: #fceeee;
+    color: #c44b4b;
+}
+
+.global-error button {
+    border: none;
+    background-color: transparent;
+    color: #c44b4b;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+
+    .auth-page {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .global-error {
+        flex-wrap: wrap;
     }
 
 }

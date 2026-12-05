@@ -29,7 +29,7 @@ function ShoppingListForm({
 
     const [error, setError] = useState("");
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
 
         event.preventDefault();
         setError("");
@@ -55,13 +55,13 @@ function ShoppingListForm({
             items: items
         };
 
-        if (existingList) {
-            updateShoppingList(existingList.id, list);
-        } else {
-            addShoppingList(list);
-        }
+        const success = existingList
+            ? await updateShoppingList(existingList.id, list)
+            : await addShoppingList(list);
 
-        navigate("/shopping-lists");
+        if (success) {
+            navigate("/shopping-lists");
+        }
     }
 
     if (id && !existingList) {

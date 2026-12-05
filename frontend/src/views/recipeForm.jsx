@@ -49,7 +49,7 @@ function RecipeForm({
 
     const [error, setError] = useState("");
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
 
         event.preventDefault();
         setError("");
@@ -84,13 +84,13 @@ function RecipeForm({
             ingredients: recipeIngredients
         };
 
-        if (existingRecipe) {
-            updateRecipe(existingRecipe.id, recipe);
-        } else {
-            addRecipe(recipe);
-        }
+        const success = existingRecipe
+            ? await updateRecipe(existingRecipe.id, recipe)
+            : await addRecipe(recipe);
 
-        navigate("/recipes");
+        if (success) {
+            navigate("/recipes");
+        }
     }
 
     if (id && !existingRecipe) {

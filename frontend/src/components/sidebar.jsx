@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../context/authContext";
+import ThemeToggle from "./themeToggle";
 
 function Sidebar() {
 
@@ -87,6 +88,8 @@ function Sidebar() {
                     </div>
 
                 </div>
+
+                <ThemeToggle />
 
                 <button
                     className="logout-button"

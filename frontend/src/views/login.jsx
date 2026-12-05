@@ -4,6 +4,7 @@ import { Link, Navigate } from "react-router-dom";
 import { ChefHat } from "lucide-react";
 
 import { useAuth } from "../context/authContext";
+import ThemeToggle from "../components/themeToggle";
 
 function Login() {
 
@@ -41,6 +42,8 @@ function Login() {
 
     return (
         <div className="auth-page">
+
+            <ThemeToggle floating />
 
             <div className="auth-card">
 

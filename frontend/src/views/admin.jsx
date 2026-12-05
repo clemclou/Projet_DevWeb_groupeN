@@ -1,8 +1,4 @@
-
 function Admin() {
-
-    // TODO : interface d'administration
-    // À développer par Quentin
 
     return (
         <div>

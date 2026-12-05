@@ -107,7 +107,6 @@ function Workspace() {
         return true;
     }
 
-    // Recettes
 
     async function addRecipe(recipe) {
         return performRequest("/recipes", "POST", recipe);
@@ -121,7 +120,6 @@ function Workspace() {
         return performRequest(`/recipes/${id}`, "DELETE");
     }
 
-    // Ingrédients
 
     async function addIngredient(ingredient) {
         return performRequest(
@@ -146,7 +144,6 @@ function Workspace() {
         );
     }
 
-    // Listes de courses
 
     async function addShoppingList(list) {
         return performRequest(
@@ -219,7 +216,6 @@ function Workspace() {
         });
     }
 
-    // Recettes appartenant à l'utilisateur connecté
 
     const myRecipes = recipes.filter(recipe =>
         recipe.userId === user.id

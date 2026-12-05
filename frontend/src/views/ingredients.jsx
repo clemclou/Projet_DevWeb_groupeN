@@ -12,7 +12,6 @@ import Button from "../components/button";
 import ConfirmModal from "../components/confirmModal";
 import IngredientForm from "../components/ingredientForm";
 import { useAuth } from "../context/authContext";
-const { user } = useAuth();
 
 function Ingredients({
     ingredients,
@@ -20,6 +19,8 @@ function Ingredients({
     updateIngredient,
     deleteIngredient
 }) {
+
+    const { user } = useAuth();
 
     const [search, setSearch] = useState("");
     const [showForm, setShowForm] = useState(false);

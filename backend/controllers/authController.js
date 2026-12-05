@@ -6,6 +6,8 @@ const asyncHandler = require("../utils/asyncHandler");
 const { isNonEmptyString, isEmail } = require("../utils/validators");
 const { sanitizeUser } = require("../utils/serializers");
 
+
+
 const generateToken = (user) =>
   jwt.sign(
     { id: user.id, role: user.role },

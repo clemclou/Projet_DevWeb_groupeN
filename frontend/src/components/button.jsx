@@ -1,7 +1,7 @@
 function Button({
     content,
     handleClick,
-    color = "#26845a"
+    color = "var(--primary-solid)"
 }) {
     return (
         <button

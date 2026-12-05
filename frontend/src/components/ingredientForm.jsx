@@ -99,7 +99,7 @@ function IngredientForm({ ingredient, onSave, onCancel }) {
 
                     <Button
                         content="Annuler"
-                        color="#7a8980"
+                        color="var(--neutral-solid)"
                         handleClick={onCancel}
                     />
 

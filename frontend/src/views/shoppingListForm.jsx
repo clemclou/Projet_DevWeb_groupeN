@@ -119,7 +119,7 @@ function ShoppingListForm({
 
                     <Button
                         content="Annuler"
-                        color="#7a8980"
+                        color="var(--neutral-solid)"
                         handleClick={() =>
                             navigate("/shopping-lists")
                         }

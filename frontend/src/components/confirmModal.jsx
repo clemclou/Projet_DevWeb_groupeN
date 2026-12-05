@@ -25,13 +25,13 @@ function ConfirmModal({
 
                     <Button
                         content="Annuler"
-                        color="#7a8980"
+                        color="var(--neutral-solid)"
                         handleClick={onCancel}
                     />
 
                     <Button
                         content="Confirmer"
-                        color="#c44b4b"
+                        color="var(--danger-solid)"
                         handleClick={onConfirm}
                     />
 

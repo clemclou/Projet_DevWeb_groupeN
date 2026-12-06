@@ -1,9 +1,12 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 
 const app = express();
 
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173").split(",");
+
+app.use(helmet());
 
 app.use(cors({
   origin: (origin, callback) => {

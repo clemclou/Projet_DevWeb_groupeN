@@ -1,0 +1,15 @@
+{
+  "name": "recipehub-database",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "migrate": "node migrations/migration.js",
+    "seed": "node seeders/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.1",
+    "sequelize": "^6.37.5"
+  }
+}

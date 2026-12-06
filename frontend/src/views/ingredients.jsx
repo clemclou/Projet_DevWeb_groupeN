@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Search,
     Pencil,
@@ -12,6 +12,7 @@ import Button from "../components/button";
 import ConfirmModal from "../components/confirmModal";
 import IngredientForm from "../components/ingredientForm";
 import { useAuth } from "../context/authContext";
+import { apiRequest } from "../services/api";
 
 function Ingredients({
     ingredients,
@@ -27,9 +28,67 @@ function Ingredients({
     const [editingIngredient, setEditingIngredient] = useState(null);
     const [selectedIngredient, setSelectedIngredient] = useState(null);
 
-    const filteredIngredients = ingredients.filter(ingredient =>
-        ingredient.name.toLowerCase().includes(search.toLowerCase())
-    );
+    const [results, setResults] = useState([]);
+    const [error, setError] = useState("");
+    const [searching, setSearching] = useState(false);
+
+    // Recherche des ingrédients côté serveur
+
+    useEffect(() => {
+
+        if (search.trim() === "") {
+            setError("");
+            setResults([]);
+            setSearching(false);
+            return;
+        }
+
+        let cancelled = false;
+
+        setSearching(true);
+        setError("");
+        setResults([]);
+
+        async function searchIngredients() {
+
+            try {
+
+                const data = await apiRequest(
+                    `/ingredients?search=${encodeURIComponent(search.trim())}`
+                );
+
+                if (!cancelled) {
+                    setResults(data);
+                }
+
+            } catch (error) {
+
+                if (!cancelled) {
+                    setError(error.message);
+                }
+
+            } finally {
+
+                if (!cancelled) {
+                    setSearching(false);
+                }
+            }
+        }
+
+        const timer = setTimeout(searchIngredients, 300);
+
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+
+    }, [search, ingredients]);
+
+    const filteredIngredients = search.trim() === ""
+        ? ingredients
+        : results;
+
+    // Création et modification
 
     function openCreateForm() {
         setEditingIngredient(null);
@@ -54,6 +113,8 @@ function Ingredients({
             setShowForm(false);
         }
     }
+
+    // Suppression
 
     async function confirmDelete() {
 
@@ -87,6 +148,7 @@ function Ingredients({
             </div>
 
             <div className="search-bar">
+
                 <Search size={20} />
 
                 <input
@@ -95,11 +157,26 @@ function Ingredients({
                     value={search}
                     onChange={event => setSearch(event.target.value)}
                 />
+
             </div>
 
-            <p className="results-count">
-                {filteredIngredients.length} ingrédient(s)
-            </p>
+            {error && (
+                <p className="global-error">
+                    {error}
+                </p>
+            )}
+
+            {searching && (
+                <p className="muted-text">
+                    Recherche en cours...
+                </p>
+            )}
+
+            {!searching && !error && (
+                <p className="results-count">
+                    {filteredIngredients.length} ingrédient(s)
+                </p>
+            )}
 
             <div className="table-container">
 
@@ -124,6 +201,7 @@ function Ingredients({
 
                                 <td>
                                     <span className="recipe-visibility">
+
                                         {ingredient.isPublic
                                             ? <Globe size={16} />
                                             : <Lock size={16} />
@@ -133,11 +211,15 @@ function Ingredients({
                                             ? "Public"
                                             : "Privé"
                                         }
+
                                     </span>
                                 </td>
 
                                 <td>
-                                    {(ingredient.userId === user.id || user.role === "ADMIN") && (
+
+                                    {(ingredient.userId === user.id ||
+                                        user.role === "ADMIN") && (
+
                                         <div className="table-actions">
 
                                             <button
@@ -161,7 +243,9 @@ function Ingredients({
                                             </button>
 
                                         </div>
+
                                     )}
+
                                 </td>
 
                             </tr>
@@ -171,10 +255,14 @@ function Ingredients({
 
                 </table>
 
-                {filteredIngredients.length === 0 && (
+                {!searching &&
+                    !error &&
+                    filteredIngredients.length === 0 && (
+
                     <p className="empty-table">
                         Aucun ingrédient trouvé.
                     </p>
+
                 )}
 
             </div>

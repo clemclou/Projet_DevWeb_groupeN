@@ -5,11 +5,52 @@ const { isText, LIMITS } = require("../utils/validators");
 const canManage = (user, ingredient) =>
   ingredient.userId === user.id || user.role === "ADMIN";
 
+
 exports.getIngredients = asyncHandler(async (req, res) => {
+
   const ingredients = await db.ingredients.findVisibleToUser(req.user.id);
 
-  res.json(ingredients);
+  const { search } = req.query;
+
+  if (search === undefined) {
+    return res.json(ingredients);
+  }
+
+  if (typeof search !== "string" || search.length > LIMITS.title) {
+    return res.status(400).json({
+      message: `Recherche invalide (max ${LIMITS.title} caractères)`
+    });
+  }
+
+  const text = search.trim().toLowerCase();
+
+  const results = ingredients.filter(ingredient =>
+    ingredient.name.toLowerCase().includes(text)
+  );
+
+  res.json(results);
 });
+
+
+exports.getIngredientById = asyncHandler(async (req, res) => {
+
+  const ingredient = await db.ingredients.findById(req.params.id);
+
+  if (!ingredient) {
+    return res.status(404).json({
+      message: "Ingrédient introuvable"
+    });
+  }
+
+  if (!ingredient.isPublic && !canManage(req.user, ingredient)) {
+    return res.status(403).json({
+      message: "Accès interdit"
+    });
+  }
+
+  res.json(ingredient);
+});
+
 
 exports.createIngredient = asyncHandler(async (req, res) => {
   const { name, unit, isPublic } = req.body;

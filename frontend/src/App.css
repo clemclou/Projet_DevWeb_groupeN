@@ -921,3 +921,36 @@
     border: 1px solid var(--border);
     background-color: var(--surface);
 }
+
+
+/* =========================
+   Administration
+   ========================= */
+
+.admin-stats {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: var(--surface-alt);
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+.role-admin {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

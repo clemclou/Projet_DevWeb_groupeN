@@ -1,6 +1,6 @@
 const db = require("../database");
 const asyncHandler = require("../utils/asyncHandler");
-const { isNonEmptyString } = require("../utils/validators");
+const { isText, LIMITS } = require("../utils/validators");
 
 const canManage = (user, ingredient) =>
   ingredient.userId === user.id || user.role === "ADMIN";
@@ -14,9 +14,9 @@ exports.getIngredients = asyncHandler(async (req, res) => {
 exports.createIngredient = asyncHandler(async (req, res) => {
   const { name, unit, isPublic } = req.body;
 
-  if (!isNonEmptyString(name) || !isNonEmptyString(unit)) {
+  if (!isText(name, LIMITS.title) || !isText(unit, LIMITS.unit)) {
     return res.status(400).json({
-      message: "Nom et unité obligatoires"
+      message: `Nom (max ${LIMITS.title} caractères) et unité (max ${LIMITS.unit}) obligatoires`
     });
   }
 
@@ -49,7 +49,9 @@ exports.updateIngredient = asyncHandler(async (req, res) => {
 
   for (const field of ["name", "unit"]) {
     if (req.body[field] !== undefined) {
-      if (!isNonEmptyString(req.body[field])) {
+      const max = field === "name" ? LIMITS.title : LIMITS.unit;
+
+      if (!isText(req.body[field], max)) {
         return res.status(400).json({ message: `Champ invalide : ${field}` });
       }
       fields[field] = req.body[field].trim();

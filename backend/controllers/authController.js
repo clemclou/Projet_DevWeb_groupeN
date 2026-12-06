@@ -3,7 +3,7 @@ const jwt = require("jsonwebtoken");
 
 const db = require("../database");
 const asyncHandler = require("../utils/asyncHandler");
-const { isNonEmptyString, isEmail } = require("../utils/validators");
+const { isNonEmptyString, isEmail, isText, LIMITS } = require("../utils/validators");
 const { sanitizeUser } = require("../utils/serializers");
 
 
@@ -29,7 +29,13 @@ exports.register = asyncHandler(async (req, res) => {
     });
   }
 
-  if (!isEmail(email)) {
+  if (!isText(name, LIMITS.name)) {
+    return res.status(400).json({
+      message: `Le nom ne doit pas dépasser ${LIMITS.name} caractères`
+    });
+  }
+
+  if (!isEmail(email) || email.trim().length > LIMITS.email) {
     return res.status(400).json({
       message: "Adresse email invalide"
     });

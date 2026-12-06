@@ -12,6 +12,24 @@ const toNumber = (value) =>
     : NaN;
 
 
+const LIMITS = {
+  name: 100,
+  email: 254,
+  title: 255,
+  unit: 50,
+  listName: 255,
+  longText: 10000,
+  maxInteger: 100000
+};
+
+const isText = (value, max) =>
+  isNonEmptyString(value) && value.trim().length <= max;
+
+const toPositiveInteger = (value, max = LIMITS.maxInteger) => {
+  const number = toNumber(value);
+  return Number.isInteger(number) && number >= 1 && number <= max ? number : NaN;
+};
+
 const parseLines = async (lines, ownerId, { withChecked = false } = {}) => {
   if (!Array.isArray(lines)) {
     return { error: "La liste doit être un tableau" };
@@ -52,4 +70,12 @@ const parseLines = async (lines, ownerId, { withChecked = false } = {}) => {
   return { lines: clean };
 };
 
-module.exports = { isNonEmptyString, isEmail, toNumber, parseLines };
+module.exports = {
+  isNonEmptyString,
+  isEmail,
+  toNumber,
+  parseLines,
+  LIMITS,
+  isText,
+  toPositiveInteger
+};

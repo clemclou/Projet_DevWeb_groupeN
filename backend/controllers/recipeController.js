@@ -1,6 +1,6 @@
 const db = require("../database");
 const asyncHandler = require("../utils/asyncHandler");
-const { isNonEmptyString, toNumber, parseLines } = require("../utils/validators");
+const { isText, toPositiveInteger, parseLines, LIMITS } = require("../utils/validators");
 const { enrichRecipe } = require("../utils/serializers");
 
 const canManage = (user, recipe) =>
@@ -42,21 +42,21 @@ exports.createRecipe = asyncHandler(async (req, res) => {
   } = req.body;
 
   if (
-    !isNonEmptyString(title) ||
-    !isNonEmptyString(description) ||
-    !isNonEmptyString(instructions)
+    !isText(title, LIMITS.title) ||
+    !isText(description, LIMITS.longText) ||
+    !isText(instructions, LIMITS.longText)
   ) {
     return res.status(400).json({
-      message: "Informations de recette manquantes"
+      message: `Titre (max ${LIMITS.title} caractères), description et instructions (max ${LIMITS.longText}) obligatoires`
     });
   }
 
-  const durationNumber = toNumber(duration);
-  const servingsNumber = toNumber(servings);
+  const durationNumber = toPositiveInteger(duration);
+  const servingsNumber = toPositiveInteger(servings);
 
-  if (!(durationNumber >= 1) || !(servingsNumber >= 1)) {
+  if (Number.isNaN(durationNumber) || Number.isNaN(servingsNumber)) {
     return res.status(400).json({
-      message: "Durée et nombre de portions invalides"
+      message: "La durée et le nombre de portions doivent être des nombres entiers positifs"
     });
   }
 
@@ -98,9 +98,15 @@ exports.updateRecipe = asyncHandler(async (req, res) => {
   const body = req.body;
   const fields = {};
 
+  const maxLength = {
+    title: LIMITS.title,
+    description: LIMITS.longText,
+    instructions: LIMITS.longText
+  };
+
   for (const field of ["title", "description", "instructions"]) {
     if (body[field] !== undefined) {
-      if (!isNonEmptyString(body[field])) {
+      if (!isText(body[field], maxLength[field])) {
         return res.status(400).json({ message: `Champ invalide : ${field}` });
       }
       fields[field] = body[field].trim();
@@ -109,9 +115,9 @@ exports.updateRecipe = asyncHandler(async (req, res) => {
 
   for (const field of ["duration", "servings"]) {
     if (body[field] !== undefined) {
-      const value = toNumber(body[field]);
+      const value = toPositiveInteger(body[field]);
 
-      if (!(value >= 1)) {
+      if (Number.isNaN(value)) {
         return res.status(400).json({ message: `Champ invalide : ${field}` });
       }
       fields[field] = value;

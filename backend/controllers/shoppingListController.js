@@ -1,6 +1,6 @@
 const db = require("../database");
 const asyncHandler = require("../utils/asyncHandler");
-const { isNonEmptyString, parseLines } = require("../utils/validators");
+const { isText, parseLines, LIMITS } = require("../utils/validators");
 const { enrichShoppingList } = require("../utils/serializers");
 
 exports.getShoppingLists = asyncHandler(async (req, res) => {
@@ -12,9 +12,9 @@ exports.getShoppingLists = asyncHandler(async (req, res) => {
 exports.createShoppingList = asyncHandler(async (req, res) => {
   const { name, items = [] } = req.body;
 
-  if (!isNonEmptyString(name)) {
+  if (!isText(name, LIMITS.listName)) {
     return res.status(400).json({
-      message: "Le nom de la liste est obligatoire"
+      message: `Le nom de la liste est obligatoire (max ${LIMITS.listName} caractères)`
     });
   }
 
@@ -45,7 +45,7 @@ exports.updateShoppingList = asyncHandler(async (req, res) => {
   const fields = {};
 
   if (req.body.name !== undefined) {
-    if (!isNonEmptyString(req.body.name)) {
+    if (!isText(req.body.name, LIMITS.listName)) {
       return res.status(400).json({ message: "Nom invalide" });
     }
     fields.name = req.body.name.trim();

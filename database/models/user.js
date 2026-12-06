@@ -1,11 +1,15 @@
-import { Model, DataTypes } from "sequelize";
-import connection from "../config/db.js";
-import bcrypt from "bcryptjs";
+const { Model, DataTypes } = require("sequelize");
+const connection = require("../config/db");
 
 class User extends Model { };
 
 User.init({
-    username: {
+    id: {
+        type: DataTypes.UUID,
+        defaultValue: DataTypes.UUIDV4,
+        primaryKey: true,
+    },
+    name: {
         type: DataTypes.STRING,
         allowNull: false,
     },
@@ -14,8 +18,8 @@ User.init({
         unique: true,
         allowNull: false,
         validate: {
-            isEmail: true
-        }
+            isEmail: true,
+        },
     },
     password: {
         type: DataTypes.STRING,
@@ -23,24 +27,14 @@ User.init({
     },
     role: {
         type: DataTypes.STRING,
-        defaultValue: "user",
+        allowNull: false,
+        defaultValue: "USER",
         validate: {
-            isIn: [["user", "admin"]]
-        }
+            isIn: [["USER", "ADMIN"]],
+        },
     },
 }, {
     sequelize: connection,
 });
 
-async function hashPassword(user) {
-    user.password = await bcrypt.hash(user.password, await bcrypt.genSalt());
-}
-
-User.addHook("beforeCreate", hashPassword);
-User.addHook("beforeUpdate", (user, { fields }) => {
-    if (fields.includes("password")) {
-        return hashPassword(user);
-    }
-});
-
-export default User;
+module.exports = User;
